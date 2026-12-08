@@ -209,6 +209,15 @@ def e(v, unidad=""):
     return f"{m} × 10{sup} {unidad}".strip()
 
 
+def tex(v, dec=4):
+    """Número en notación científica para LaTeX: 2.000 \\times 10^{-6}"""
+    if abs(v) < 1e-20:
+        return "0"
+    m, ex = f"{v:.{dec}e}".split("e")
+    ex = int(ex)
+    return m if ex == 0 else rf"{m}\times10^{{{ex}}}"
+
+
 def direccion(vec):
     return sentido_1d(vec[0]) if dim == 1 else f"θ = {angulo(vec):.2f}°"
 
@@ -278,25 +287,25 @@ with tab_f:
                 f = r["fuente"]
                 st.markdown(f"**F({f.nombre}→{obj.nombre})** · {r['tipo']}")
                 st.latex(rf"|F| = k\frac{{|{obj.nombre}\,{f.nombre}|}}{{r^2}} = "
-                         rf"(8.99\times10^9)\frac{{|({obj.q:.3e})({f.q:.3e})|}}"
-                         rf"{{({r['r']:.4f})^2}} = {r['mag']:.4e}\ \text{{N}}")
+                         rf"(8.99\times10^{{9}})\frac{{|({tex(obj.q, 3)})({tex(f.q, 3)})|}}"
+                         rf"{{({r['r']:.4f})^2}} = {tex(r['mag'])}\ \text{{N}}")
             if dim == 2:
                 st.markdown("**Suma vectorial (superposición)**")
-                st.latex(rf"F_x = \sum F_{{x,i}} = {F_neta[0]:.4e}\ \text{{N}},\qquad "
-                         rf"F_y = \sum F_{{y,i}} = {F_neta[1]:.4e}\ \text{{N}}")
-                st.latex(rf"|F| = \sqrt{{F_x^2+F_y^2}} = {mag:.4e}\ \text{{N}},\qquad "
+                st.latex(rf"F_x = \sum F_{{x,i}} = {tex(F_neta[0])}\ \text{{N}},\qquad "
+                         rf"F_y = \sum F_{{y,i}} = {tex(F_neta[1])}\ \text{{N}}")
+                st.latex(rf"|F| = \sqrt{{F_x^2+F_y^2}} = {tex(mag)}\ \text{{N}},\qquad "
                          rf"\theta = \tan^{{-1}}\!\left(\frac{{F_y}}{{F_x}}\right) = "
                          rf"{angulo(F_neta):.2f}^\circ")
             else:
-                st.latex(rf"F_{{neta}} = \sum F_i = {F_neta[0]:.4e}\ \text{{N}}")
+                st.latex(rf"F_{{neta}} = \sum F_i = {tex(F_neta[0])}\ \text{{N}}")
 
         with st.expander("✅ Comprobación: F = qE"):
             otras = [c for k_, c in enumerate(sistema.cargas) if k_ != idx]
             E_obj, _ = campo_en(obj.pos, otras)
             qE = obj.q * E_obj
             st.markdown(f"Campo que crean las **demás** cargas en la posición de {obj.nombre}:")
-            st.latex(rf"\vec E = ({E_obj[0]:.4e},\ {E_obj[1]:.4e})\ \text{{N/C}}")
-            st.latex(rf"{obj.nombre}\,\vec E = ({qE[0]:.4e},\ {qE[1]:.4e})\ \text{{N}}")
+            st.latex(rf"\vec E = ({tex(E_obj[0])},\ {tex(E_obj[1])})\ \text{{N/C}}")
+            st.latex(rf"{obj.nombre}\,\vec E = ({tex(qE[0])},\ {tex(qE[1])})\ \text{{N}}")
             ok = np.allclose(qE, F_neta, rtol=1e-9, atol=1e-30)
             (st.success if ok else st.error)(
                 "Coincide con la fuerza neta ✔" if ok else "No coincide")
