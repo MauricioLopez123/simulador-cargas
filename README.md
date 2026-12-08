@@ -1,6 +1,6 @@
 # Simulador de cargas eléctricas puntuales
 
-Proyecto final, tercer parcial de **Mecánica y Electromagnetismo** (ESCOM-IPN, grupo 3CM2).
+Proyecto final, tercer parcial de **Mecánica y Electromagnetismo** (ESCOM-IPN, grupo 2CV2).
 
 **Integrante:** Mauricio López Juárez
 
@@ -28,8 +28,7 @@ El proyecto tiene **dos interfaces** que usan el mismo modelo físico:
 - 🌐 **Aplicación web** (`app.py`, Streamlit): tablas editables, resultados al instante, cálculo paso a paso y gráficas.
 - 💻 **Versión de consola** (`simulador.py`): menú interactivo en la terminal.
 
-**App en línea:** https://simulador-cargas-mauricio.streamlit.app
-**Repositorio:** https://github.com/MauricioLopez123/simulador-cargas
+**App en línea:** _(pega aquí el link de Streamlit Cloud)_
 
 ## Lenguaje y librerías
 

@@ -2,7 +2,7 @@
 Simulador de cargas eléctricas puntuales: fuerzas y campo eléctrico
 ====================================================================
 Mecánica y Electromagnetismo - Proyecto final (tercer parcial)
-ESCOM-IPN, grupo 3CM2
+ESCOM-IPN, grupo 2CV2
 Autor: Mauricio López Juárez
 
 El programa permite:

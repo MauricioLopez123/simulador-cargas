@@ -1,7 +1,7 @@
 """
 app.py - Interfaz web del simulador de cargas eléctricas (Streamlit)
 Mecánica y Electromagnetismo - Proyecto final (tercer parcial)
-ESCOM-IPN, grupo 3CM2 - Mauricio López Juárez
+ESCOM-IPN, grupo 2CV2 - Mauricio López Juárez
 
 Ejecutar:  streamlit run app.py
 """
@@ -93,7 +93,7 @@ with st.sidebar:
     st.button("Caso 3 · Campo eléctrico", width="stretch", on_click=cargar_caso, args=(3,))
 
     st.divider()
-    st.caption(f"k = {K:.2e} N·m²/C²\n\nMecánica y Electromagnetismo · ESCOM-IPN · 3CM2\n\n"
+    st.caption(f"k = {K:.2e} N·m²/C²\n\nMecánica y Electromagnetismo · ESCOM-IPN · 2CV2\n\n"
                "Mauricio López Juárez")
 
 if st.session_state.get("aviso"):
