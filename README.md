@@ -28,7 +28,8 @@ El proyecto tiene **dos interfaces** que usan el mismo modelo físico:
 - 🌐 **Aplicación web** (`app.py`, Streamlit): tablas editables, resultados al instante, cálculo paso a paso y gráficas.
 - 💻 **Versión de consola** (`simulador.py`): menú interactivo en la terminal.
 
-**App en línea:** _(pega aquí el link de Streamlit Cloud)_
+**App en línea:** https://simulador-cargas-mauricio.streamlit.app/
+**Repositorio:** https://github.com/MauricioLopez123/simulador-cargas
 
 ## Lenguaje y librerías
 
